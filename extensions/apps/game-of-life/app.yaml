@@ -1,0 +1,10 @@
+name: "@mimor/game-of-life"
+title: "Game of Life"
+entry: dist/index.html
+bridge: 1
+platform: "1.2"
+# The app only draws what a `@mimor/game-of-life` behavior stored. It can start
+# nothing and change nothing: no `run:`, no `methods:`.
+capabilities: [data:read]
+run: []
+methods: []

@@ -1,0 +1,5 @@
+node_modules
+# written by swamp on app init, dev and build
+.swamp-platform
+# written by swamp app build; every checkout builds its own
+dist
