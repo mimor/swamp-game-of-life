@@ -1,0 +1,31 @@
+name: CI
+
+# Checks only. CI never publishes. The app is not checked here: its types and
+# its test host come from swamp, which writes them on `swamp app build`.
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Deno
+        run: |
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y --no-modify-path v2.9.9
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+
+      - name: Check formatting
+        run: deno fmt --check
+
+      - name: Lint
+        run: deno lint
+
+      - name: Type-check
+        run: deno check --frozen extensions/behaviors/
+
+      - name: Test
+        run: deno test --frozen extensions/behaviors/

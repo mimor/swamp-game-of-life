@@ -1,0 +1,31 @@
+manifestVersion: 1
+name: "@mimor/game-of-life"
+version: "2026.12.20.1"
+license: MIT
+repository: https://github.com/mimor/swamp-game-of-life
+description: |
+  Conway's Game of Life, living in swamp. The behavior type keeps a world as
+  swamp data: it seeds a board from a random soup or a named pattern, stores
+  every generation as a version of it, and starts a world over once it has come
+  to rest. The rule, the size and whether the edges meet are arguments. The
+  tick workflow, scheduled under swamp serve, is the clock. The app draws the
+  newest board and the live cells per generation, and can only read.
+
+behaviors:
+  - game_of_life.ts
+
+workflows:
+  - workflow-4624ef97-37c1-4bc0-a768-3c1ef9e74845.yaml
+
+apps:
+  - game-of-life
+
+additionalFiles:
+  - README.md
+  - LICENSE
+
+labels:
+  - game-of-life
+  - cellular-automaton
+  - simulation
+  - app
