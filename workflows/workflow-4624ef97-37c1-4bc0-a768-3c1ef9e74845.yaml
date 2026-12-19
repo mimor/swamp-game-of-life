@@ -1,0 +1,45 @@
+id: 4624ef97-37c1-4bc0-a768-3c1ef9e74845
+name: "@mimor/game-of-life-tick"
+description: >-
+  One tick of a Game of Life world: ninety generations, one after the other
+  and half a second apart. Each generation is its own run of `step`, so each
+  is stored, and shown by the `@mimor/game-of-life` app, as it lands. Scheduled
+  every minute under `swamp serve`, it is the clock of the world; it carries
+  no schedule of its own, so a world only runs where one is set.
+version: 1
+tags:
+  kind: game-of-life
+inputs:
+  properties:
+    world:
+      type: string
+      default: game-of-life
+      description: The name of the `@mimor/game-of-life` definition to advance
+jobs:
+  - name: evolve
+    description: Advance the world one generation at a time
+    steps:
+      - name: generation-${{ self.beat }}
+        description: Hold for the beat, then read the newest board and store the one after it
+        # swamp's CEL has no range(): the list is the generations one tick
+        # brings. Ninety of them half a second apart take some fifty seconds.
+        # A tick still running when the next is due makes that one skip, so
+        # the two have to stay below the minute together, with room to spare.
+        forEach:
+          item: beat
+          in: >-
+            ${{ [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+            16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+            31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
+            46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+            61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+            76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90
+            ] }}
+        concurrency: 1
+        task:
+          type: behavior
+          behavior: ${{ inputs.world }}
+          methodName: step
+          inputs:
+            pause: 0.5
